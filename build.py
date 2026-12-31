@@ -30,7 +30,7 @@ table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}th,td{bor
 th{background:#0f1727;color:var(--accent)}tr:nth-child(even) td{background:#0e1524}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:15px 17px;margin:13px 0}
 .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;border:1px solid var(--line);margin:2px 4px 2px 0;color:var(--muted)}
-.badge.rec{color:var(--good);border-color:#1c5b38}.badge.bounty{color:var(--warn);border-color:#5b481c}
+
 .cta{display:block;background:linear-gradient(90deg,#1b6fd6,#3ba3ff);color:#fff;font-weight:600;text-align:center;padding:12px;border-radius:10px;margin:10px 0}
 .cta:hover{text-decoration:none;filter:brightness(1.08)}.complaint{color:#ffd7d7}.muted{color:var(--muted)}
 ul{padding-left:20px}li{margin:4px 0}.method{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:26px;padding-top:12px}
@@ -65,7 +65,7 @@ def badge(t):
     if not t.get("affiliate_link"):
         return ""
     a=t.get("affiliate",{}).get("type")
-    return '<span class="badge rec">recurring commission</span>' if a=="recurring" else ('<span class="badge bounty">signup bounty</span>' if a=="bounty" else "")
+    return '<span class="badge">affiliate link</span>' if a in ("recurring","bounty") else ""
 def cta(t):
     aff=t.get("affiliate_link")
     if aff:
@@ -91,7 +91,7 @@ def shell(title,desc,body,ld=(),fn=None,head=""):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMwZjE4MzAiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2FucyIgZm9udC1zaXplPSIzMyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzNiYTNmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SFE8L3RleHQ+PC9zdmc+"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}"><style>{CSS}</style>{s}</head><body>
 <header class="site"><div class="wrap"><a href="index.html" style="font-weight:800;letter-spacing:2px;font-size:19px;color:#e8edf6;text-decoration:none">GYMSOFTWARE<span style="color:#3ba3ff">HQ</span></a><a href="finder.html" style="color:var(--accent);font-weight:600">&#128269; Find your software</a> <a href="real-cost-calculator.html" style="color:var(--accent);font-weight:600;margin-left:10px">&#128176; Real cost calculator</a> <a href="switch-kit.html" style="color:var(--accent);font-weight:600;margin-left:10px">Member CSV cleaner</a> <span class="muted">· {YEAR}</span></div></header>
-<main class="wrap">{body}<footer>© {YEAR} {BRAND}. Independent — not affiliated with any vendor. · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="affiliate-disclosure.html">Disclosure</a> · <a href="privacy-policy.html">Privacy</a></footer></main></body></html>'''
+<main class="wrap">{body}<footer>© {YEAR} {BRAND}. Independently run. Some links are affiliate links. · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="affiliate-disclosure.html">Disclosure</a> · <a href="privacy-policy.html">Privacy</a></footer></main></body></html>'''
 
 def cost_para(t):
     rn=t.get("real_spend_note")
@@ -102,7 +102,7 @@ def cost_para(t):
     return base
 def complaint_para(t):
     cs=t.get("common_complaints",[])
-    if not cs: return f"{t['name']} has no recurring complaint on file here so far. That is a gap in our notes, not proof that there are none."
+    if not cs: return f"{t['name']} has no common complaint listed here yet. That does not mean there are none, so ask current customers before you sign."
     return f"The recurring gripes owners raise about {t['name']}: " + ", ".join(cs) + ". Weigh these against your own priorities before committing to an annual contract."
 def fit_line(t): return ", ".join(t.get("best_for",[])) or t.get("target_segment","—")
 
