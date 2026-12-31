@@ -1,0 +1,61 @@
+<h1>Gym member CSV cleaner</h1>
+<p class="sub">Switching gym software? Drop in the member list you exported from the old system. Get back a clean import file, a list of rows to fix, and a switching checklist.</p>
+<p class="card"><strong>Your file stays on this device.</strong> Everything runs in this browser tab. Nothing is uploaded, saved or tracked, and the page blocks its own network requests. Close the tab and the data is gone.</p>
+<noscript><p class="card">This tool needs JavaScript, because all the work happens in your browser.</p></noscript>
+<div class="card kit" id="k_drop"><label for="k_input">Choose a CSV file, or drop it here</label><input type="file" id="k_input" accept=".csv,.tsv,.txt,text/csv">
+<button type="button" id="k_sample" class="alt">Try it with sample data</button></div>
+<p id="k_error" class="card" role="alert" hidden></p>
+<div id="k_work" hidden>
+<h2>1. Check the columns</h2><p id="k_file" class="muted"></p>
+<div class="card kit grid"><label>Header row<select id="k_head"></select></label>
+<label>File encoding<select id="k_enc"><option value="auto">Detect automatically</option><option value="utf-8">UTF-8</option><option value="windows-1252">Western (Windows-1252)</option><option value="euc-kr">Korean (EUC-KR)</option></select><small>Change this if names look garbled.</small></label></div>
+<div class="card kit grid" id="k_map"></div>
+<h2>2. Choose the output</h2>
+<div class="card kit grid">
+<label>New software<select id="k_format">{{FORMATS}}</select></label>
+<label>Which members<select id="k_status"></select></label>
+<label>Phone numbers without a country code are from<select id="k_country"><option value="US">US / Canada</option><option value="GB">United Kingdom</option><option value="AU">Australia</option><option value="KR">South Korea</option><option value="">Somewhere else (keep digits)</option></select></label>
+<label>Dates like 03/04/2024 are<select id="k_order"><option value="auto">Work it out from the column</option><option value="mdy">Month first (March 4)</option><option value="dmy">Day first (3 April)</option></select></label>
+<label>Likely duplicates<select id="k_dupes"><option value="flag">Keep all and flag them</option><option value="merge">Merge: keep the first, fill its blanks</option></select></label>
+<label class="check"><input type="checkbox" id="k_extras" checked> Keep my other columns</label>
+<label class="check"><input type="checkbox" id="k_bom"> Mark the clean file for Excel (use if accents or Korean look broken there)</label></div>
+<p class="muted" id="k_note"></p>
+<h2>3. Results</h2><div class="stats" id="k_stats" aria-live="polite"></div>
+<ul id="k_msgs"></ul><ul id="k_groups"></ul>
+<div class="kit"><button type="button" id="k_dl">Download clean CSV</button> <button type="button" id="k_dlreport" class="alt">Download issue report</button></div>
+<h3>Rows to look at</h3><p class="muted" id="k_more"></p><div class="scroll" id="k_issues"></div>
+<h3>Preview of the clean file (first 5 rows)</h3><div class="scroll" id="k_preview"></div>
+</div>
+<h2>Switching checklist</h2>
+<p class="muted">Based on the migration guides from <a href="https://gymdesk.com/blog/how-to-switch-gym-software" rel="nofollow">Gymdesk</a> and <a href="https://help.pushpress.com/en/articles/19095645-how-to-export-your-member-list-from-your-old-software-for-pushpress-core" rel="nofollow">PushPress</a>, read 2026-12-31. Ticks are not saved.</p>
+<ol id="k_list">
+<li><label><input type="checkbox"> Read the old contract: end date, notice period, auto-renewal.</label></li>
+<li><label><input type="checkbox"> Pick the new software and payment processor before giving notice.</label></li>
+<li><label><input type="checkbox"> Export members, active plans with next billing dates, unused class credits and frozen members while you still have full access.</label></li>
+<li><label><input type="checkbox"> Save an untouched copy of every export.</label></li>
+<li><label><input type="checkbox"> Clean the member file and fix the flagged rows.</label></li>
+<li><label><input type="checkbox"> Write down family links, email opt-outs and waivers. They may not come across in the export.</label></li>
+<li><label><input type="checkbox"> Ask the old and new processors to transfer saved cards directly. Never put card numbers in a spreadsheet. Gymdesk's guide says to allow several weeks to a couple of months.</label></li>
+<li><label><input type="checkbox"> Import a handful of members first and check names, dates and plans.</label></li>
+<li><label><input type="checkbox"> Import the rest with billing turned off, then compare member counts.</label></li>
+<li><label><input type="checkbox"> Run one test charge. Turn billing off in the old system before you turn it on in the new one, so nobody pays twice.</label></li>
+<li><label><input type="checkbox"> Tell members what changes and how to log in.</label></li>
+<li><label><input type="checkbox"> Cancel the old account only after a clean billing run.</label></li>
+</ol>
+<div class="kit"><button type="button" id="k_dllist" class="alt">Download checklist</button></div>
+<h2>What each vendor asks for</h2>
+<div class="scroll"><table><tr><th>Software</th><th>Needed</th><th>Date format</th><th>Source</th></tr>
+<tr><td>Gymdesk</td><td>Name. Email recommended for member login</td><td>You choose it at import</td><td><a href="https://docs.gymdesk.com/help/data-imports" rel="nofollow">Gymdesk docs</a></td></tr>
+<tr><td>PushPress Core</td><td>First name, last name, email</td><td>Sample file uses YYYY-MM-DD</td><td><a href="https://help.pushpress.com/en/articles/19095645-how-to-export-your-member-list-from-your-old-software-for-pushpress-core" rel="nofollow">PushPress help</a></td></tr>
+<tr><td>WodGuru</td><td>Name, plus an email or phone</td><td>YYYY-MM-DD</td><td><a href="https://help.wod.guru/en/article/1smk30" rel="nofollow">WodGuru help</a></td></tr>
+<tr><td>Wodify</td><td>Name, email, gender, date of birth, status, default program and location</td><td>MM/DD/YYYY</td><td><a href="https://help.wodify.com/hc/en-us/articles/225540507-Importing-Clients" rel="nofollow">Wodify help</a></td></tr>
+<tr><td>Gymflow</td><td>First name, last name, a different email for each member</td><td>YYYY-MM-DD</td><td><a href="https://support.gymflow.io/articles/2197836-user-import-guide" rel="nofollow">Gymflow help</a></td></tr></table></div>
+<p>Vendors change these rules. Download the current template from the new software before the final import.</p>
+<script type="text/plain" id="k_sampledata">
+Member Name,E-mail,Mobile,DOB,Status,Membership,Join Date,Notes
+"Lee, Jordan",jordan@sample-gym.com,(415) 555-0132,04/12/1990,Active,Unlimited,2024-01-08,"Prefers mornings, not evenings"
+Jordan Lee,JORDAN@sample-gym.com ,415-555-0132,1990-04-12,Active,Unlimited,01/08/2024,
+Sam Rivera,sam@gmial.com,555-0199,13/02/1988,Active,10 pack,2024-03-02,
+김민지,minji@sample-gym.com,+82 10-1234-5678,1995년 5월 3일,Frozen,Unlimited,2023-11-20,
+Alex Kim,,(415) 555-0177,02/30/1992,Active,Unlimited,2022-07-15,=2+5
+</script>

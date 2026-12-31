@@ -2,7 +2,8 @@
   "_meta": {
     "project": "gym software comparison seed",
     "last_verified": "2026-09-27",
-    "verify_cadence": "weekly"
+    "verify_cadence": "weekly",
+    "last_updated": "2026-12-31"
   },
   "tools": [
     {
@@ -31,7 +32,10 @@
       },
       "affiliate_link": "",
       "website": "https://www.mindbody.io",
-      "price_note": "per-location; Starter $99–159, Accelerate ~$259–279, Ultimate $499, Ultimate Plus $699+ (verified vendor/Capterra 2026-07)"
+      "price_note": "Official page headline: starting at $99/mo per location; the FAQ on the same page says $79/mo (North America and Asia). Starter, Accelerate, Ultimate and Enterprise prices are no longer shown there. The $699 upper figure is from our July 2026 check, not the current page",
+      "price_checked": "2026-12-31",
+      "price_source": "https://www.mindbodyonline.com/business/pricing",
+      "price_basis": "starting price read on official pricing page; upper figure is from a July 2026 check and is no longer shown there"
     },
     {
       "name": "Zen Planner",
@@ -43,7 +47,7 @@
         "small-mid gyms",
         "billing-heavy ops"
       ],
-      "price_note": "quote-based; Engage & Studio plans",
+      "price_note": "Starting prices: Studio $99/mo, Essentials $198/mo, Ultimate $348/mo",
       "target_segment": "small to mid gyms",
       "common_complaints": [
         "dated interface (per reviews)"
@@ -54,7 +58,12 @@
         "recurring": true
       },
       "affiliate_link": "",
-      "website": "https://zenplanner.com"
+      "website": "https://zenplanner.com",
+      "price_checked": "2026-12-31",
+      "price_source": "https://zenplanner.com/pricing/",
+      "price_min_month": 99,
+      "price_max_month": 348,
+      "real_spend_note": "add-ons are listed separately: Engage marketing from $249/mo, website from $99/mo, branded mobile app $99/mo, card readers $39/mo"
     },
     {
       "name": "PushPress",
@@ -75,7 +84,14 @@
         "recurring": false
       },
       "affiliate_link": "",
-      "website": "https://www.pushpress.com"
+      "website": "https://www.pushpress.com",
+      "price_checked": "2026-12-31",
+      "price_source": "https://www.pushpress.com/pricing",
+      "example_150_text": "150 members each paying $100 a month by card. Software plus PushPress's published card rates comes to about $794 on Free, $638 on Pro and $687 on Max, so the free plan is the most expensive at that size.",
+      "price_min_month": 0,
+      "price_max_month": 229,
+      "price_note": "Free $0, Pro $159/mo, Max $229/mo",
+      "real_spend_note": "card processing is 4.99% + $0.30 on Free, 2.89% + $0.30 on Pro and 2.75% + $0.30 on Max; Train ($79/mo), Grow ($329/mo) and the branded app ($97/mo) cost extra"
     },
     {
       "name": "Wodify",
@@ -114,7 +130,15 @@
         "recurring": false
       },
       "affiliate_link": "https://app.gymdesk.com/a/6zN9o",
-      "website": "https://gymdesk.com"
+      "website": "https://gymdesk.com",
+      "price_checked": "2026-12-31",
+      "price_source": "https://gymdesk.com/pricing",
+      "example_150": [
+        150,
+        175
+      ],
+      "price_note": "By active members, with Gymdesk Payments: up to 50 $75/mo, 51–100 $100/mo, 101–150 $150/mo, 151–250 $200/mo; 251+ custom",
+      "real_spend_note": "the $75–200 range applies when you use Gymdesk Payments or an approved partner; with your own processor it is $100–240/mo. Extra locations are $50–100/mo and the branded app is $100/mo"
     },
     {
       "name": "Glofox (ABC Fitness)",
@@ -140,7 +164,11 @@
         "recurring": null
       },
       "affiliate_link": "",
-      "website": "https://www.glofox.com"
+      "website": "https://www.glofox.com",
+      "price_checked": "2026-12-31",
+      "price_source": "https://www.glofox.com/pricing/",
+      "price_unpublished": true,
+      "price_note": "The official pricing page shows no prices, only a quote form. The $110–600 range is third-party reported, not published by the vendor"
     },
     {
       "name": "Vibefam",
@@ -267,9 +295,9 @@
         "online coaching",
         "nutrition coaching"
       ],
-      "price_min_month": 120,
-      "price_max_month": 165,
-      "real_spend_note": "2026 Pro tier scales ~$23/mo (5 clients) up to ~$225/mo (200 clients); a solo coach with ~50 clients + payments/nutrition add-ons typically lands ~$120–165/mo. Studio Plus/Max plans (~$248–380/mo per location) are separate.",
+      "price_min_month": 0,
+      "price_max_month": 225,
+      "real_spend_note": "those are the plan-card prices; the FAQ on the same page quotes $10 for Grow, $25 for Pro 5, $135 for 50 clients and $275 for Studio Plus and says annual billing saves 10%, so expect the higher figures when paying monthly. Nutrition ($20–45/mo), Business ($25/mo), Video ($10/mo) and Stripe payments ($10/mo) are add-ons on Grow and Pro",
       "target_segment": "online personal trainers / coaches",
       "common_complaints": [
         "2026 pricing changes / add-ons"
@@ -280,7 +308,14 @@
         "recurring": true
       },
       "affiliate_link": "https://getstarted.trainerize.com/5nbr1per7246",
-      "website": "https://www.trainerize.com"
+      "website": "https://www.trainerize.com",
+      "price_checked": "2026-12-31",
+      "price_source": "https://www.trainerize.com/pricing/",
+      "example_150": [
+        225,
+        225
+      ],
+      "price_note": "Free for 1 client; Grow $9/mo (2 clients); Pro $23 (5), $45 (15), $71 (30), $122 (50), $162 (75), $203 (100), $225 (200 clients); Studio Plus from $248/mo per location"
     },
     {
       "name": "Kicksite",
@@ -334,8 +369,8 @@
         "budget-conscious owners"
       ],
       "price_min_month": 0,
-      "price_max_month": 149,
-      "real_spend_note": "free up to 10 members; then ~$1/member/mo, capped at $149/mo",
+      "price_max_month": 249,
+      "real_spend_note": "free up to 10 members; above that $1 per active member per month, with a $49 minimum and a $249 cap",
       "target_segment": "budget / CrossFit / small",
       "common_complaints": [],
       "affiliate": {
@@ -344,7 +379,14 @@
         "recurring": true
       },
       "affiliate_link": "https://wod.guru/ref/8wXt5JOW",
-      "website": "https://wodguru.com"
+      "website": "https://wod.guru",
+      "price_checked": "2026-12-31",
+      "price_source": "https://wod.guru/pricing/",
+      "example_150": [
+        150,
+        150
+      ],
+      "price_note": "Free up to 10 members, then $1 per active member with a $49/mo minimum and a $249/mo cap"
     },
     {
       "name": "Momence",
