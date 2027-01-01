@@ -445,4 +445,6 @@ open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(_urls) + "\n</urlset>\n")
 open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(
     f"User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n")
+INDEXNOW_KEY="3c959ccbb620b2702fdb79565658101d"  # public by design: proves we own the site to Bing and others
+open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY)
 print("sitemap.xml + robots.txt written")
