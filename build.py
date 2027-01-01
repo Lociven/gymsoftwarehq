@@ -196,7 +196,7 @@ def pricing(t):
 <h2>What you'll actually pay</h2><p>{esc(cost_para(t))}</p>{cost_example(t)}
 <h2>What owners complain about</h2><p class="complaint">{esc(complaint_para(t))}</p>
 <h2>Cheaper alternatives to {esc(t['name'])}</h2><table><tr><th>Alternative</th><th>Price</th><th>Best for</th></tr>{ar}</table>
-{cta(t)}<p>Leaving or joining {esc(t["name"])}? Our free <a href="switch-kit.html">member CSV cleaner</a> checks your exported member list for duplicates, bad emails and mixed dates, inside your browser.</p>{related_for(t)}{method(t)}'''
+{cta(t)}<p>Leaving or joining {esc(t["name"])}? Our free <a href="switch-kit.html">member CSV cleaner</a> checks your exported member list for duplicates, bad emails and mixed dates, inside your browser.</p><p>Staying put? See <a href="who-to-call-first.html">which members to call first</a>, with a free call list made from your own exports.</p>{related_for(t)}{method(t)}'''
     qas=[(f"How much does {t['name']} cost?",f"{t['name']} starts at {price(t)}. {t.get('real_spend_note','')}".strip()),
          (f"Does {t['name']} have hidden fees?","Common extras in this category include payment-processing markups, setup/onboarding fees and paid add-ons — always ask for an all-in quote."),
          (f"What are the best {t['name']} alternatives?",f"Worth comparing: {', '.join(x['name'] for x in alts)}.")]
@@ -220,14 +220,14 @@ TRENDING=[("mindbody-vs-zen-planner-2026.html","Mindbody vs Zen Planner"),
           ("best-gym-software-for-bootcamp-group-training-2026.html","Best software for bootcamp / group training")]
 trending_html="".join(f'<li><a href="{href}">{esc(label)}</a></li>' for href,label in TRENDING)
 add(f"{BRAND} — Independent gym software comparisons","Compare gym and studio management software on real pricing and owner feedback.",
-    f"<h1>{BRAND}</h1><p class='sub'>Independent gym &amp; studio software comparisons — real pricing, real owner feedback, no vendor spin.</p><p>We help gym and studio owners cut through opaque pricing and marketing claims. Every guide is built from published pricing and aggregated owner reviews.</p><h2>🔎 Trending searches</h2><p class='muted'>The comparisons owners are actively searching for right now.</p><ul>{trending_html}</ul><h2>Free tools</h2><ul><li><a href='switch-kit.html'>Member CSV cleaner and switching checklist</a>: fix duplicates, bad emails and mixed dates before you import into new software. Runs in your browser.</li><li><a href='real-cost-calculator.html'>Real cost calculator</a></li><li><a href='finder.html'>Software finder</a></li></ul><h2>All guides ({len(pages)})</h2><ul>{links}</ul><h2>Download the data</h2><p>The price table behind these guides, with the check date and source for each tool: <a href='gym-software-data.json'>JSON</a> · <a href='gym-software-data.csv'>CSV</a>.</p><p class='muted'><a href='about.html'>About</a> · <a href='contact.html'>Contact</a> · <a href='affiliate-disclosure.html'>Affiliate disclosure</a> · <a href='privacy-policy.html'>Privacy policy</a></p>",
+    f"<h1>{BRAND}</h1><p class='sub'>Independent gym &amp; studio software comparisons — real pricing, real owner feedback, no vendor spin.</p><p>We help gym and studio owners cut through opaque pricing and marketing claims. Every guide is built from published pricing and aggregated owner reviews.</p><h2>🔎 Trending searches</h2><p class='muted'>The comparisons owners are actively searching for right now.</p><ul>{trending_html}</ul><h2>Free tools</h2><ul><li><a href='who-to-call-first.html'>Who to call first</a>: where your software shows members who stopped coming, and a free file that puts them in one call list.</li><li><a href='switch-kit.html'>Member CSV cleaner and switching checklist</a>: fix duplicates, bad emails and mixed dates before you import into new software. Runs in your browser.</li><li><a href='real-cost-calculator.html'>Real cost calculator</a></li><li><a href='finder.html'>Software finder</a></li></ul><h2>All guides ({len(pages)})</h2><ul>{links}</ul><h2>Download the data</h2><p>The price table behind these guides, with the check date and source for each tool: <a href='gym-software-data.json'>JSON</a> · <a href='gym-software-data.csv'>CSV</a>.</p><p class='muted'><a href='about.html'>About</a> · <a href='contact.html'>Contact</a> · <a href='affiliate-disclosure.html'>Affiliate disclosure</a> · <a href='privacy-policy.html'>Privacy policy</a></p>",
     [{"@context":"https://schema.org","@type":"Dataset","name":"Gym and studio management software price table","description":f"Monthly price range, price note, check date and source for {len(TOOLS)} gym and studio management platforms.",
       "url":f"https://{DOMAIN}/","dateModified":D["_meta"]["last_updated"],"creator":{"@type":"Organization","name":BRAND,"url":f"https://{DOMAIN}/"},
       "distribution":[{"@type":"DataDownload","encodingFormat":m,"contentUrl":f"https://{DOMAIN}/gym-software-data.{x}"} for m,x in (("application/json","json"),("text/csv","csv"))]}],"index.html")
 add("Affiliate disclosure","How GymSoftwareHQ makes money and how that affects our rankings.",
     f"<h1>Affiliate disclosure</h1><p>{BRAND} is reader-supported. Some outbound links to software vendors are affiliate or referral links, meaning we may earn a commission or bounty if you sign up through them — at no additional cost to you.</p><p>This never changes our rankings. We rank tools on features, real pricing and aggregated owner feedback, not on how much a vendor pays. Where a tool has no affiliate program, we still include it if it's the right fit. In line with FTC guidance, affiliate links are marked and this disclosure appears on every guide.</p>")
 add("Privacy policy",f"{BRAND} privacy policy.",
-    f"<h1>Privacy policy</h1><p>{BRAND} does not collect personal information beyond standard, anonymised web analytics used to understand which guides are useful. If you use the contact form, we receive the name, email address and message you type, and use them only to reply. The member CSV cleaner runs entirely in your browser: your file is never uploaded or stored. We do not sell data. Outbound affiliate links may set cookies governed by the destination vendor's own privacy policy. Questions: contact us via the site.</p>")
+    f"<h1>Privacy policy</h1><p>{BRAND} does not collect personal information beyond standard, anonymised web analytics used to understand which guides are useful. If you use the contact form, we receive the name, email address and message you type, and use them only to reply. The member CSV cleaner runs entirely in your browser: your file is never uploaded or stored. The free Who to call first file also works only on your computer. Gumroad handles its download under its own privacy policy, and we can see the email address you enter there. We do not sell data. Outbound affiliate links may set cookies governed by the destination vendor's own privacy policy. Questions: contact us via the site.</p>")
 
 about_body=("<h1>About GymSoftwareHQ</h1>"
 "<p class='sub'>Independent gym &amp; studio software comparisons — real pricing, no vendor spin.</p>"
@@ -369,6 +369,15 @@ _khtml=shell(_ktitle,_kdesc,_src("switch-kit.html").replace("{{FORMATS}}",_forma
 open(os.path.join(OUT,"switch-kit.html"),"w",encoding="utf-8").write(_khtml.replace("</body>","<script>"+_src("switch-kit.js")+"</script></body>"))
 print("switch-kit.html written")
 
+# --- "who to call first" page (src/who-to-call-first.html is the body) ---
+_ctitle="Which gym members should you call first?"
+_cdesc="Where 18 gym programs show members who stopped coming, and a free file that turns your exports into one ordered call list."
+_cfaq=faq_ld([("Does my member data leave my computer?","No. The file reads your exports inside your own browser and blocks its own network access. It saves nothing when you close it."),
+ ("Does my gym software already do this?","Probably part of it. All 18 programs we checked have some way to spot members who stopped coming. Our file is for putting several exports into one ordered list and checking later who came back."),
+ ("Which files do I need?","A CSV with names and last visit dates, or your check-in export. A member list with fees and end dates makes the order better.")])
+open(os.path.join(OUT,"who-to-call-first.html"),"w",encoding="utf-8").write(shell(_ctitle,_cdesc,_src("who-to-call-first.html"),[_cfaq],"who-to-call-first.html"))
+print("who-to-call-first.html written")
+
 # --- public data files + llms.txt (affiliate fields stay internal) ---
 def _pub(t):
     has=t.get("price_min_month") is not None and t.get("price_max_month")
@@ -401,6 +410,7 @@ open(os.path.join(OUT,"llms.txt"),"w",encoding="utf-8").write(f"""# {BRAND}
 
 ## Tools
 
+- [Who to call first](https://{DOMAIN}/who-to-call-first.html): where 18 gym programs show members who stopped coming, plus a free offline file that turns exports into one call list
 - [Gym member CSV cleaner](https://{DOMAIN}/switch-kit.html): cleans an exported member list before import into new gym software; runs in the browser
 - [Real cost calculator](https://{DOMAIN}/real-cost-calculator.html): adds typical card-processing fees to the software price
 - [Software finder](https://{DOMAIN}/finder.html): three questions to a short list
